@@ -1,0 +1,18 @@
+{
+  "meta.title": "Collapse",
+  "meta.description": "Group content into collapsible panels with accordion mode, controlled state, disabled items, and keyboard navigation.",
+  "props.modelValue": "Currently open panels; controlled when provided.",
+  "props.defaultValue": "Initially open panels when uncontrolled.",
+  "props.accordion": "Accordion mode: at most one panel is open at a time.",
+  "props.bordered": "Whether to show the outer border and separators.",
+  "props.disabled": "Disable all panel interaction.",
+  "events.update:modelValue": "Emitted when the open panel set changes.",
+  "events.change": "Emitted with the open panel set after user interaction.",
+  "slots.default": "Panel list.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.FeaturesDemo": "Accordion and controlled state",
+  "props.name": "Panel identifier matching the parent open set.",
+  "props.title": "Title text.",
+  "slots.title": "Custom title.",
+  "slots.extra": "Extra content on the right side of the title."
+}
