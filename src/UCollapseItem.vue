@@ -32,15 +32,17 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { useId } from '@uilo/kit-use-id';
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue';
 
 import { COLLAPSE_KEY } from './UCollapse.vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   title: '',
   disabled: false,
 });
+const props = useComponentProps('UCollapseItem', rawProps);
 defineSlots<Slots>();
 
 const parent = inject(COLLAPSE_KEY, null);

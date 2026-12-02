@@ -1,4 +1,5 @@
 <script lang="ts">
+import { useComponentProps } from '@uilo/kit-config';
 import { computed, provide, ref, type ComputedRef, type InjectionKey } from 'vue';
 
 /** 面板标识。
@@ -70,7 +71,7 @@ export const COLLAPSE_KEY: InjectionKey<CollapseContext> = Symbol.for('uilo-coll
 </script>
 
 <script setup lang="ts">
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: undefined,
   defaultValue: () => [],
   accordion: false,
@@ -78,6 +79,7 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UCollapse', rawProps);
 defineSlots<Slots>();
 
 const inner = ref<CollapseName[]>([...props.defaultValue]);
@@ -111,8 +113,14 @@ const unregisterHeader = (element: HTMLElement): void => {
   headers.value = headers.value.filter((item) => item !== element);
 };
 
-const disabled = computed(() => props.disabled);
-provide(COLLAPSE_KEY, { isOpen, toggle, disabled, registerHeader, unregisterHeader });
+const resolvedDisabled = computed(() => props.disabled);
+provide(COLLAPSE_KEY, {
+  isOpen,
+  toggle,
+  disabled: resolvedDisabled,
+  registerHeader,
+  unregisterHeader,
+});
 
 const onKeydown = (event: KeyboardEvent): void => {
   if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
