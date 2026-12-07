@@ -14,7 +14,7 @@ import { UCollapse, UCollapseItem } from '@uilo/kit-collapse';
 <style scoped>
 .gallery-demo {
   box-sizing: border-box;
-  width: 180px;
+  width: calc(180 * var(--uilo-unit));
   padding: var(--uilo-space-3);
   background: var(--uilo-color-bg-surface);
   border-radius: var(--uilo-radius-lg);
@@ -22,7 +22,7 @@ import { UCollapse, UCollapseItem } from '@uilo/kit-collapse';
 }
 
 .gallery-demo :deep(.u-collapse-item__header) {
-  min-height: 28px;
+  min-height: var(--uilo-size-28);
   padding: var(--uilo-space-1) var(--uilo-space-2);
   font-size: var(--uilo-font-size-12);
 }
