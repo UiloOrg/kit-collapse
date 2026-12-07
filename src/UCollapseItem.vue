@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
   gap: var(--uilo-space-2);
   box-sizing: border-box;
   width: 100%;
-  min-height: 40px;
+  min-height: var(--uilo-size-40);
   padding: var(--uilo-space-2) var(--uilo-space-4);
   color: var(--uilo-color-text-primary);
   font-family: inherit;
@@ -177,8 +177,8 @@ onBeforeUnmount(() => {
 
 .u-collapse-item__chevron {
   flex-shrink: 0;
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-size-16);
+  height: var(--uilo-size-16);
   color: var(--uilo-color-text-muted);
   transition: transform var(--uilo-duration-fast) var(--uilo-ease-out);
 }

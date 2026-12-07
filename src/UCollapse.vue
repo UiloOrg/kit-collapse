@@ -154,11 +154,11 @@ const onKeydown = (event: KeyboardEvent): void => {
 
 .u-collapse.is-bordered {
   overflow: hidden;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
 }
 
 .u-collapse.is-bordered :deep(.u-collapse-item + .u-collapse-item) {
-  border-top: 1px solid var(--uilo-color-border-subtle);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
 }
 </style>
