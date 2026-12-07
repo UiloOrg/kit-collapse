@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
 
 .u-collapse-item__header:focus-visible {
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-collapse-item__header:disabled {
