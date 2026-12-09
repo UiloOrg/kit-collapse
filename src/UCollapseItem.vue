@@ -132,7 +132,7 @@ onBeforeUnmount(() => {
   gap: var(--uilo-space-2);
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--uilo-size-40);
+  min-height: max(var(--uilo-size-40), var(--uilo-control-height-touch-min));
   padding: var(--uilo-space-2) var(--uilo-space-4);
   color: var(--uilo-color-text-primary);
   font-family: inherit;
@@ -144,13 +144,10 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.u-collapse-item__header:hover {
-  background: var(--uilo-color-bg-subtle);
-}
-
-.u-collapse-item__header:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
+@media (hover: hover) and (pointer: fine) {
+  .u-collapse-item__header:hover {
+    background: var(--uilo-color-bg-subtle);
+  }
 }
 
 .u-collapse-item__header:disabled {
