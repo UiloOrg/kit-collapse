@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-collapse/blob/main/READM
 
 Group content into collapsible panels with accordion mode, controlled state, disabled items, and keyboard navigation.
 
-- Category：Layout
-- Since：0.2.0
-- Repository：[UiloOrg/kit-collapse](https://github.com/UiloOrg/kit-collapse)
-- Documentation：[uilo.dev/components/collapse](https://uilo.dev/components/collapse)
+- Category: Layout
+- Since: 0.2.0
+- Repository: [UiloOrg/kit-collapse](https://github.com/UiloOrg/kit-collapse)
+- Documentation: [uiloorg.github.io/kit/components/collapse](https://uiloorg.github.io/kit/components/collapse)
 
 ## Install
 
