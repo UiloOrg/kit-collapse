@@ -32,7 +32,7 @@ import { UCollapse } from '@uilo/kit-collapse';
 
 ## 示例
 
-### 基础用法
+### BasicDemo
 
 ```vue
 <script setup lang="ts">
