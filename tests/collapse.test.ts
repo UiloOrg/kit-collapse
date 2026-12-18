@@ -1,9 +1,8 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
-import { h } from 'vue';
+import { h, nextTick, ref } from 'vue';
 
-import UCollapse from '../src/UCollapse.vue';
-import UCollapseItem from '../src/UCollapseItem.vue';
+import { UCollapse, UCollapseItem } from '../src';
 
 const createCollapse = (
   collapseProps: Record<string, unknown> = {},
@@ -92,6 +91,39 @@ describe('UCollapse', () => {
 
     await headers[1].trigger('keydown', { key: 'ArrowUp' });
     expect(document.activeElement).toBe(headers[0].element);
+  });
+
+  it('单独使用面板项时在本组件内切换展开', async () => {
+    const wrapper = mount(UCollapseItem, {
+      props: { name: 'solo', title: '独立' },
+      slots: { default: () => '正文' },
+    });
+    const header = wrapper.find('.u-collapse-item__header');
+    expect(header.attributes('aria-expanded')).toBe('false');
+    await header.trigger('click');
+    expect(header.attributes('aria-expanded')).toBe('true');
+    await header.trigger('click');
+    expect(header.attributes('aria-expanded')).toBe('false');
+    wrapper.unmount();
+  });
+
+  it('卸载面板项后从父级标题列表移除', async () => {
+    const showFirst = ref(true);
+    const wrapper = mount(UCollapse, {
+      slots: {
+        default: () => [
+          showFirst.value
+            ? h(UCollapseItem, { name: 'a', title: 'A' }, { default: () => 'A内容' })
+            : null,
+          h(UCollapseItem, { name: 'b', title: 'B' }, { default: () => 'B内容' }),
+        ],
+      },
+    });
+    expect(wrapper.findAll('.u-collapse-item')).toHaveLength(2);
+    showFirst.value = false;
+    await nextTick();
+    expect(wrapper.findAll('.u-collapse-item')).toHaveLength(1);
+    wrapper.unmount();
   });
 
   it('渲染标题、附加内容与正文插槽', () => {
