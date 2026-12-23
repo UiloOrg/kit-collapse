@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-collapse/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 按组收起与展开内容，支持手风琴、受控展开、禁用与键盘导航。
 
 - 分类：布局
