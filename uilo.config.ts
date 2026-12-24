@@ -11,7 +11,6 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/collapse',
       category: { 'zh-CN': '布局', 'en-US': 'Layout' },
-      since: '0.2.0',
       examplesOrder: ['BasicDemo', 'FeaturesDemo'],
       readmeBanner: {
         light: './assets/uilo-kit-lockup.svg',

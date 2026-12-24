@@ -12,7 +12,6 @@
 按组收起与展开内容，支持手风琴、受控展开、禁用与键盘导航。
 
 - 分类：布局
-- 起始版本：0.2.0
 - 仓库：[UiloOrg/kit-collapse](https://github.com/UiloOrg/kit-collapse)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/collapse](https://uiloorg.github.io/kit/zh-CN/components/collapse)
 
