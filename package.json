@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-collapse",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Collapse panel component for Uilo",
   "type": "module",
   "main": "./dist/index.js",
